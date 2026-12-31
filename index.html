@@ -4,7 +4,7 @@
 try{
 const hash=location.hash.slice(1);if(!/^[\da-f]{64}$/.test(hash))throw Error();
 const k=await crypto.subtle.importKey('raw',Uint8Array.from(hash.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
-async function load(n){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);try{const r=await fetch(n==='entry'?'entry.bin?v=risk27':n+'.bin',{signal:ctrl.signal,cache:n==='entry'?'no-cache':'default'});if(!r.ok)throw Error();const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(n)},k,b.slice(12))}finally{clearTimeout(timer)}}
+async function load(n){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);try{const r=await fetch(n==='entry'?'entry.bin?v=wheel27':n+'.bin',{signal:ctrl.signal,cache:n==='entry'?'no-cache':'default'});if(!r.ok)throw Error();const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(n)},k,b.slice(12))}finally{clearTimeout(timer)}}
 const cache=new Map();window.asset=n=>{if(!cache.has(n))cache.set(n,load(n).then(b=>URL.createObjectURL(new Blob([b],{type:({p:'image/jpeg',v:'video/mp4',w:'video/webm',m:'audio/mpeg',o:'audio/ogg'})[n[0]]}))).catch(e=>{cache.delete(n);throw e}));return cache.get(n)};
 document.body.innerHTML=new TextDecoder().decode(await load('entry'));const s=document.createElement('script');s.textContent=document.querySelector('#code').textContent;document.body.append(s);
 }catch{document.querySelector('main').textContent='Не удалось открыть подарок. Проверь интернет и открой полную ссылку вместе с частью после #.'}
